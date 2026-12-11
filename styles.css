@@ -621,24 +621,34 @@ footer a:hover {
   .bar > .wrap > .btn {
     display: none;
   }
-  .nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(80vw, 320px);
-    flex-direction: column;
-    padding: 5rem 1.2rem;
-    background: #fff;
-    transform: translateX(100%);
-    transition: transform 0.35s;
-    z-index: 60;
-    visibility: hidden;
-  }
-  .nav.open {
-    transform: none;
-    visibility: visible;
-  }
+
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(80vw, 320px);
+  flex-direction: column;
+  padding: 5rem 1.2rem;
+  background: #fff;
+  transform: translateX(100%);
+  z-index: 60;
+  visibility: hidden;
+  overflow-y: auto;
+
+  /* Keep the menu visible until the closing animation ends */
+  transition:
+    transform 0.35s,
+    visibility 0s linear 0.35s;
+}
+
+.nav.open {
+  transform: none;
+  visibility: visible;
+
+  /* Make the menu visible immediately when opening */
+  transition-delay: 0s;
+}
   .burger {
     position: relative;
     z-index: 70;
