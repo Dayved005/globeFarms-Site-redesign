@@ -71,11 +71,21 @@ section {
 .bar {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
+  /* Sits above the dark overlay (55) so the open menu stays bright and tappable */
+  z-index: 56;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
   transition: padding 0.3s;
+}
+/* The frosted background lives on a pseudo-element. A backdrop-filter on the
+   header itself would trap the fixed mobile menu inside the header's height. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .bar .wrap {
   display: flex;
